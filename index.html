@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="mnw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Survey2in1" />
+  <title>Survey2in1 • စက်တော်ပ္စာရနာတိ &amp; 2D CAD</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-950: #020617;
+      --bg-900: #0f172a;
+      --bg-850: #131c31;
+      --border-800: #1e293b;
+      --border-700: #334155;
+      --text-100: #f8fafc;
+      --text-200: #e2e8f0;
+      --text-300: #cbd5e1;
+      --text-400: #94a3b8;
+      --sky-500: #0ea5e9;
+      --sky-400: #38bdf8;
+      --sky-300: #7dd3fc;
+      --cyan-500: #06b6d4;
+      --cyan-300: #67e8f9;
+      --emerald-500: #10b981;
+      --emerald-300: #6ee7b7;
+      --amber-500: #f59e0b;
+      --amber-300: #fcd34d;
+    }
+
+    html,
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Mon", "Noto Sans Thai", sans-serif;
+      background-color: var(--bg-950);
+      color: var(--text-100);
+      min-height: 100vh;
+      touch-action: pan-y;
+      overscroll-behavior: none;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-wrap {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .app-wrap {
+        padding: 24px;
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(30, 41, 59, 0.95);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .subcard {
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid var(--border-800);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-950);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .title-main {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--text-400);
+      margin-top: 2px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-950);
+      border: 1px solid var(--border-800);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-300);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      color: #ffffff;
+    }
+
+    .pill-btn.active-sky {
+      background: var(--sky-500);
+      color: var(--bg-950);
+      font-weight: 700;
+    }
+
+    .pill-btn.active-cyan {
+      background: var(--cyan-500);
+      color: var(--bg-950);
+      font-weight: 700;
+    }
+
+    .pill-btn.active-amber {
+      background: var(--amber-500);
+      color: var(--bg-950);
+      font-weight: 700;
+    }
+
+    .pill-btn.active-emerald {
+      background: var(--emerald-500);
+      color: var(--bg-950);
+      font-weight: 700;
+    }
+
+    .status-banner {
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-info {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.45);
+      color: #bae6fd;
+    }
+
+    .status-warn {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border-800);
+      border-radius: 16px;
+      padding: 6px;
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text-300);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn.active-sky {
+      background: var(--sky-500);
+      color: var(--bg-950);
+      font-weight: 700;
+    }
+
+    .tab-btn.active-cyan {
+      background: var(--cyan-500);
+      color: var(--bg-950);
+      font-weight: 700;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stack-14 {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stack-10 {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-2-tight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3-tight {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-400);
+      margin-bottom: 4px;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      border-radius: 10px;
+      background: var(--bg-900);
+      border: 1px solid var(--border-700);
+      color: var(--text-100);
+      padding: 8px 10px;
+      font-size: 16px !important;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--sky-400);
+    }
+
+    .btn-action {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--bg-950);
+      transition: 0.15s ease;
+    }
+
+    .btn-sky {
+      background: linear-gradient(90deg, #0ea5e9, #06b6d4);
+    }
+
+    .btn-amber {
+      background: linear-gradient(90deg, #f59e0b, #f97316);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(90deg, #06b6d4, #0ea5e9);
+    }
+
+    .btn-small {
+      border: 1px solid var(--border-700);
+      background: var(--bg-950);
+      color: var(--text-200);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: var(--bg-850);
+    }
+
+    .readout-box {
+      background: rgba(2, 6, 23, 0.92);
+      border: 1px solid var(--border-800);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readout-val {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .corner-item {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border-800);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cad-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cad-box {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-950);
+      border: 1px solid var(--border-800);
+    }
+
+    #cadCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- Top Header & Language Switcher -->
+    <header class="card header-bar">
+      <div class="brand-group">
+        <div class="brand-badge">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="32" y1="6" x2="32" y2="58" stroke="#38bdf8" stroke-width="2.5" />
+            <line x1="6" y1="32" x2="58" y2="32" stroke="#34d399" stroke-width="2.5" />
+            <polygon points="32,18 42,36 22,36" fill="#34d399" stroke="#020617" stroke-width="2" />
+            <path d="M50 9L54 16H51.5V22H48.5V16H46L50 9Z" fill="#fb7185" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="title-main">Survey2in1 Calculator</h1>
+          <p class="subtitle" data-i18n="appSubtitle"></p>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="offlineBadge" class="btn-small" style="color:#6ee7b7;border-color:rgba(16,185,129,0.35);">Offline Ready</span>
+        <div class="pill-group">
+          <button id="lang-mnw" type="button" onclick="setLanguage('mnw')" class="pill-btn active-sky">မန်</button>
+          <button id="lang-th" type="button" onclick="setLanguage('th')" class="pill-btn">ไทย</button>
+          <button id="lang-en" type="button" onclick="setLanguage('en')" class="pill-btn">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="status-banner status-info hidden">
+      <span id="statusBannerText"></span>
+      <button type="button" onclick="hideStatusBanner()" class="btn-small">✕</button>
+    </div>
+
+    <!-- Program Switcher Tabs -->
+    <nav aria-label="Program Switcher" class="tabs-grid">
+      <button id="tab-prog1" type="button" onclick="switchProgram('prog1')" class="tab-btn active-sky" data-i18n="tabProg1"></button>
+      <button id="tab-prog2" type="button" onclick="switchProgram('prog2')" class="tab-btn" data-i18n="tabProg2"></button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: Programs -->
+      <div class="stack-14">
+        <!-- PROGRAM 1 -->
+        <section id="panel-prog1" class="card stack-14">
+          <div>
+            <h2 style="font-size:17px;font-weight:700;color:#7dd3fc;" data-i18n="prog1Title"></h2>
+            <p class="subtitle" data-i18n="prog1Subtitle"></p>
+          </div>
+
+          <div class="stack-10">
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" onclick="swapStAndBs()" class="btn-small" style="color:#7dd3fc;">
+                <span>⇅ </span><span data-i18n="swapStBs"></span>
+              </button>
+            </div>
+
+            <div class="grid-2">
+              <div class="subcard stack-10">
+                <div style="font-size:12px;font-weight:700;color:#6ee7b7;" data-i18n="stationLabel"></div>
+                <div class="grid-2-tight">
+                  <div>
+                    <label for="p1_st_n" class="field-label" data-i18n="stNorthLabel"></label>
+                    <input id="p1_st_n" type="number" inputmode="decimal" step="any" value="" placeholder="0.000" oninput="onP1StationInput()" />
+                  </div>
+                  <div>
+                    <label for="p1_st_e" class="field-label" data-i18n="stEastLabel"></label>
+                    <input id="p1_st_e" type="number" inputmode="decimal" step="any" value="" placeholder="0.000" oninput="onP1StationInput()" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="subcard stack-10">
+                <div style="font-size:12px;font-weight:700;color:#7dd3fc;" data-i18n="backsightLabel"></div>
+                <div class="grid-2-tight">
+                  <div>
+                    <label for="p1_bs_n" class="field-label" data-i18n="bsNorthLabel"></label>
+                    <input id="p1_bs_n" type="number" inputmode="decimal" step="any" value="" placeholder="0.000" oninput="onP1StationInput()" />
+                  </div>
+                  <div>
+                    <label for="p1_bs_e" class="field-label" data-i18n="bsEastLabel"></label>
+                    <input id="p1_bs_e" type="number" inputmode="decimal" step="any" value="" placeholder="0.000" oninput="onP1StationInput()" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="btnCalcDiAz" type="button" onclick="calculateP1DiAz(true)" class="btn-action btn-sky" data-i18n="btnCalcDiAz"></button>
+
+          <div class="grid-3-tight">
+            <div class="readout-box">
+              <div class="field-label" data-i18n="distanceDiLabel"></div>
+              <div id="p1_out_di" class="readout-val" style="color:#7dd3fc;">0.000 m</div>
+            </div>
+            <div class="readout-box">
+              <div class="field-label" data-i18n="azDegLabel"></div>
+              <div id="p1_out_az" class="readout-val" style="color:#67e8f9;">0.0000°</div>
+            </div>
+            <div class="readout-box">
+              <div class="field-label" data-i18n="azDmsLabel"></div>
+              <div id="p1_out_dms" class="readout-val" style="color:#6ee7b7;">0°00'00.0"</div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-800);padding-top:12px;" class="stack-10">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:12px;font-weight:700;color:#fcd34d;" data-i18n="npSectionTitle"></span>
+              <div class="pill-group">
+                <button id="btnP1DirCW" type="button" onclick="setP1AngleDir('CW')" class="pill-btn active-amber" data-i18n="dirCwLabel"></button>
+                <button id="btnP1DirCCW" type="button" onclick="setP1AngleDir('CCW')" class="pill-btn" data-i18n="dirCcwLabel"></button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="p1_angle" class="field-label" data-i18n="horizAngleLabel"></label>
+                <input id="p1_angle" type="number" inputmode="decimal" step="any" value="" placeholder="0.0000" oninput="onP1ParamInput()" />
+              </div>
+              <div>
+                <label for="p1_dist" class="field-label" data-i18n="horizDistLabel"></label>
+                <input id="p1_dist" type="number" inputmode="decimal" step="any" min="0" value="" placeholder="0.000" oninput="onP1ParamInput()" />
+              </div>
+            </div>
+
+            <button id="btnCalcP1NP" type="button" onclick="calculateP1NewPoint(true)" class="btn-action btn-amber" data-i18n="btnOpenNp"></button>
+
+            <div class="grid-2-tight">
+              <div class="readout-box" style="text-align:left;border-color:rgba(245,158,11,0.35);">
+                <div class="field-label" style="color:#fcd34d;" data-i18n="npNorthLabel"></div>
+                <div id="p1_out_n" class="readout-val" style="color:#fcd34d;">—</div>
+              </div>
+              <div class="readout-box" style="text-align:left;border-color:rgba(245,158,11,0.35);">
+                <div class="field-label" style="color:#fcd34d;" data-i18n="npEastLabel"></div>
+                <div id="p1_out_e" class="readout-val" style="color:#fcd34d;">—</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROGRAM 2 -->
+        <section id="panel-prog2" class="card stack-14 hidden">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;">
+            <div>
+              <h2 style="font-size:17px;font-weight:700;color:#67e8f9;" data-i18n="prog2Title"></h2>
+              <p class="subtitle" data-i18n="prog2Subtitle"></p>
+            </div>
+            <span class="btn-small" style="color:#67e8f9;border-color:rgba(6,182,212,0.35);" data-i18n="autoSyncBadge"></span>
+          </div>
+
+          <div class="stack-10">
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" onclick="swapStAndBs()" class="btn-small" style="color:#67e8f9;">
+                <span>⇅ </span><span data-i18n="swapStBs"></span>
+              </button>
+            </div>
+
+            <div class="grid-2">
+              <div class="subcard stack-10">
+                <div style="font-size:12px;font-weight:700;color:#6ee7b7;" data-i18n="stationAutoLabel"></div>
+                <div class="grid-2-tight">
+                  <div>
+                    <label for="p2_st_n" class="field-label" data-i18n="stNorthLabel"></label>
+                    <input id="p2_st_n" type="number" inputmode="decimal" step="any" value="" placeholder="0.000" oninput="onP2StationInput()" />
+                  </div>
+                  <div>
+                    <label for="p2_st_e" class="field-label" data-i18n="stEastLabel"></label>
+                    <input id="p2_st_e" type="number" inputmode="decimal" step="any" value="" placeholder="0.000" oninput="onP2StationInput()" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="subcard stack-10">
+                <div style="font-size:12px;font-weight:700;color:#7dd3fc;" data-i18n="backsightAutoLabel"></div>
+                <div class="grid-2-tight">
+                  <div>
+                    <label for="p2_bs_n" class="field-label" data-i18n="bsNorthLabel"></label>
+                    <input id="p2_bs_n" type="number" inputmode="decimal" step="any" value="" placeholder="0.000" oninput="onP2StationInput()" />
+                  </div>
+                  <div>
+                    <label for="p2_bs_e" class="field-label" data-i18n="bsEastLabel"></label>
+                    <input id="p2_bs_e" type="number" inputmode="decimal" step="any" value="" placeholder="0.000" oninput="onP2StationInput()" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3-tight">
+            <div class="readout-box">
+              <div class="field-label">DI (ST→BS)</div>
+              <div id="p2_auto_di" class="readout-val" style="color:#67e8f9;">0.000 m</div>
+            </div>
+            <div class="readout-box">
+              <div class="field-label" data-i18n="azDegShortLabel"></div>
+              <div id="p2_auto_az" class="readout-val" style="color:#67e8f9;">0.0000°</div>
+            </div>
+            <div class="readout-box">
+              <div class="field-label" data-i18n="azDmsShortLabel"></div>
+              <div id="p2_auto_dms" class="readout-val" style="color:#6ee7b7;">0°00'00.0"</div>
+            </div>
+          </div>
+
+          <div class="tabs-grid" style="background:var(--bg-950);padding:4px;">
+            <button id="btnProg2ModeRadius" type="button" onclick="setProg2Mode('radius')" class="tab-btn" style="padding:8px;font-size:12px;" data-i18n="func1Tab"></button>
+            <button id="btnProg2ModeRect" type="button" onclick="setProg2Mode('rect')" class="tab-btn active-cyan" style="padding:8px;font-size:12px;" data-i18n="func2Tab"></button>
+          </div>
+
+          <div id="p2_panel_radius" class="subcard stack-10 hidden">
+            <label for="p2_radius" class="field-label" style="color:#67e8f9;font-weight:700;" data-i18n="radiusInputLabel"></label>
+            <input id="p2_radius" type="number" inputmode="decimal" step="any" min="0" value="" placeholder="0.000" oninput="calculateProg2Corners(false)" />
+            <button type="button" onclick="calculateProg2Corners(true)" class="btn-action btn-cyan" data-i18n="btnCalc4Corners"></button>
+          </div>
+
+          <div id="p2_panel_rect" class="subcard stack-10">
+            <div class="grid-2">
+              <div>
+                <label for="p2_length" class="field-label" style="color:#67e8f9;font-weight:700;" data-i18n="lengthInputLabel"></label>
+                <input id="p2_length" type="number" inputmode="decimal" step="any" min="0" value="" placeholder="0.000" oninput="calculateProg2Corners(false)" />
+              </div>
+              <div>
+                <label for="p2_width" class="field-label" style="color:#67e8f9;font-weight:700;" data-i18n="widthInputLabel"></label>
+                <input id="p2_width" type="number" inputmode="decimal" step="any" min="0" value="" placeholder="0.000" oninput="calculateProg2Corners(false)" />
+              </div>
+            </div>
+            <button type="button" onclick="calculateProg2Corners(true)" class="btn-action btn-cyan" data-i18n="btnCalc4Corners"></button>
+          </div>
+
+          <div class="subcard stack-10" style="border-color:rgba(6,182,212,0.3);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="font-size:13px;font-weight:700;color:#67e8f9;" data-i18n="cornersResultTitle"></div>
+              <button id="btnCopyP2" type="button" onclick="copyProg2Corners()" class="btn-small" style="color:#67e8f9;" data-i18n="btnCopy"></button>
+            </div>
+            <div id="p2_corners_list" class="grid-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: 2D CAD Sketch -->
+      <section class="card stack-10">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:700;color:#6ee7b7;" data-i18n="cadTitle"></h2>
+            <p class="subtitle" data-i18n="cadSubtitle"></p>
+          </div>
+          <div id="cadScaleBadge" class="btn-small" style="color:#7dd3fc;">12.0 px/m</div>
+        </div>
+
+        <div class="cad-toolbar">
+          <div class="pill-group">
+            <button id="btnCadPan" type="button" onclick="setCadTool('pan')" class="pill-btn active-emerald" data-i18n="cadPanBtn"></button>
+            <button id="btnCadMeasure" type="button" onclick="setCadTool('measure')" class="pill-btn" data-i18n="cadMeasureBtn"></button>
+          </div>
+
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <button type="button" onclick="zoomCadBy(1.3)" aria-label="Zoom In" class="btn-small" style="color:#7dd3fc;">+</button>
+            <button type="button" onclick="zoomCadBy(1 / 1.3)" aria-label="Zoom Out" class="btn-small" style="color:#7dd3fc;">−</button>
+            <button type="button" onclick="toggleCadLayer('grid')" class="btn-small" data-i18n="cadGridBtn"></button>
+            <button type="button" onclick="toggleCadLayer('coords')" class="btn-small">N/E</button>
+            <button type="button" onclick="fitCadToView()" class="btn-small" style="color:#7dd3fc;" data-i18n="cadFitBtn"></button>
+          </div>
+        </div>
+
+        <div id="cadContainer" class="cad-box">
+          <canvas id="cadCanvas"></canvas>
+        </div>
+
+        <div id="cadMeasureReadout" class="readout-box" style="text-align:left;font-size:12px;color:#cbd5e1;"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const I18N = {
+      mnw: {
+        appSubtitle: "စက်တော်ပ္စာရနာတိ • Program 1 & Program 2 + 2D CAD (Offline)",
+        tabProg1: "Program 1: ST–BS & ဒိုဟ်တၟိ",
+        tabProg2: "Program 2: ၄ ဒိုဟ် (4 Corners)",
+        prog1Title: "Program 1: ST → BS (DI / AZ) & ပံက်ဒိုဟ်တၟိ (New Point)",
+        prog1Subtitle: "ပၠောပ် Station (ST) ကဵု Backsight (BS) တုဲ တော် DI / AZ ဟွံသေင်မ္ဂး ပံက်ဒိုဟ်တၟိ New Point",
+        swapStBs: "ဂတးဒၞာဲ ST ↔ BS",
+        stationLabel: "ဒၞာဲဒတဴ Station (ST)",
+        backsightLabel: "ဒၞာဲရံင်လက္ကရဴ Backsight (BS)",
+        stationAutoLabel: "Station (ST) • စၠောံ Auto",
+        backsightAutoLabel: "Backsight (BS) • စၠောံ Auto",
+        stNorthLabel: "ST North (N)",
+        stEastLabel: "ST East (E)",
+        bsNorthLabel: "BS North (N)",
+        bsEastLabel: "BS East (E)",
+        btnCalcDiAz: "ခဍံက်တော် DI & AZ (ST → BS)",
+        distanceDiLabel: "ဇမ္ၚောဲ Distance (DI)",
+        azDegLabel: "ဒိုဟ် Azimuth (Deg)",
+        azDmsLabel: "ဒိုဟ် Azimuth (DMS)",
+        azDegShortLabel: "ဒိုဟ် AZ Deg",
+        azDmsShortLabel: "ဒိုဟ် AZ DMS",
+        npSectionTitle: "ပံက်ဒိုဟ်တၟိ New Point (နူ ST • Angle & Distance)",
+        dirCwLabel: "CW (သ္တုံ)",
+        dirCcwLabel: "CCW (ဇွိ)",
+        horizAngleLabel: "ဒေဂရဳ Horizontal Angle (° နူ ST→BS)",
+        horizDistLabel: "ဇမ္ၚောဲ Horizontal Distance (m)",
+        btnOpenNp: "ခဍံက်ပံက်ဒိုဟ်တၟိ (Open New Point NP)",
+        npNorthLabel: "NP North (N)",
+        npEastLabel: "NP East (E)",
+        prog2Title: "Program 2: ပံက်ဒိုဟ်တၟိ ၄ ဒိုဟ် (4 Corners)",
+        prog2Subtitle: "စၠောံ ST & BS Auto • ရုဲ Function 1 (Radius) ဟွံသေင်မ္ဂး Function 2 (Length × Width)",
+        autoSyncBadge: "စၠောံ ST & BS Auto",
+        func1Tab: "Function 1: အဒေါဝ်စိုပ်တၞုင် (R)",
+        func2Tab: "Function 2: ဇမၠိင် × အနာံ (L × W)",
+        radiusInputLabel: "ဇမၠိင်နူအဒေါဝ် Center to Corner Radius (m)",
+        lengthInputLabel: "ဇမၠိင် Length (m • ဗက် ST→BS)",
+        widthInputLabel: "အနာံ Width (m • ဗက်လပါဲ)",
+        btnCalc4Corners: "တော် ၄ ဒိုဟ် (Calculate 4 Corners)",
+        cornersResultTitle: "တင်ဂၞန်ဒိုဟ် ၄ ဒိုဟ် (4 Corners Coordinates)",
+        btnCopy: "စၠောံ (Copy)",
+        cadTitle: "Advanced 2D CAD Sketch",
+        cadSubtitle: "ဗမၞးတိ ၂D • Pan / Zoom / တော်ဇမ္ၚောဲ ဍာပ်ဍာံ",
+        cadPanBtn: "Pan (ဆုဲ)",
+        cadMeasureBtn: "Measure (ၜတ်)",
+        cadGridBtn: "Grid",
+        cadFitBtn: "Fit",
+        cadHintPan: "Pan: ဇွိတ်ဆုဲဗမၞးတိ • Measure: ဍဵု ၂ ဒၞာဲ သွက်ဂွံၜတ်ဇမ္ၚောဲ & ဒိုဟ်",
+        cadHintMeas1: "Measure: ဍဵုဒၞာဲပထမ လ္တူဗမၞးတိ CAD",
+        cadHintMeas2: "ဍဵုဒၞာဲဒုတိယ သွက်ဂွံတော်ဇမ္ၚောဲ",
+        msgSwapped: "ဂတးဒၞာဲ ST (N, E) ↔ BS (N, E) ဍာပ်ဍာံရ!",
+        msgCalcDiAz: "တော် ST→BS ဍာပ်ဍာံရ",
+        msgOpenNp: "ပံက်ဒိုဟ်တၟိ NP ဍာပ်ဍာံရ",
+        msgCalc4: "တော် ၄ ဒိုဟ် ဍာပ်ဍာံရ",
+        msgCopied: "စၠောံတင်ဂၞန် ၄ ဒိုဟ် (4 Corners) ဍာပ်ဍာံရ!"
+      },
+      th: {
+        appSubtitle: "เครื่องคำนวณงานรังวัด • Program 1 & Program 2 + 2D CAD (Offline)",
+        tabProg1: "Program 1: ST–BS & จุดใหม่",
+        tabProg2: "Program 2: ๔ ทิศ (4 Corners)",
+        prog1Title: "Program 1: ST → BS (DI / AZ) & เปิดจุดใหม่ (New Point)",
+        prog1Subtitle: "กรอกค่า Station (ST) และ Backsight (BS) แล้วคำนวณ DI / AZ หรือเปิดจุดใหม่ New Point",
+        swapStBs: "สลับตำแหน่ง ST ↔ BS",
+        stationLabel: "จุดตั้งกล้อง Station (ST)",
+        backsightLabel: "จุดเล็งหลัง Backsight (BS)",
+        stationAutoLabel: "Station (ST) • ซิงค์อัตโนมัติ",
+        backsightAutoLabel: "Backsight (BS) • ซิงค์อัตโนมัติ",
+        stNorthLabel: "ST North (N)",
+        stEastLabel: "ST East (E)",
+        bsNorthLabel: "BS North (N)",
+        bsEastLabel: "BS East (E)",
+        btnCalcDiAz: "คำนวณ DI & AZ (ST → BS)",
+        distanceDiLabel: "ระยะทาง Distance (DI)",
+        azDegLabel: "มุมอะซิมัท (Deg)",
+        azDmsLabel: "มุมอะซิมัท (DMS)",
+        azDegShortLabel: "AZ Deg",
+        azDmsShortLabel: "AZ DMS",
+        npSectionTitle: "เปิดจุดใหม่ New Point (จาก ST • มุม & ระยะทาง)",
+        dirCwLabel: "CW (ขวา)",
+        dirCcwLabel: "CCW (ซ้าย)",
+        horizAngleLabel: "มุมราบ Horizontal Angle (° จาก ST→BS)",
+        horizDistLabel: "ระยะราบ Horizontal Distance (m)",
+        btnOpenNp: "คำนวณเปิดจุดใหม่ (Open New Point NP)",
+        npNorthLabel: "NP North (N)",
+        npEastLabel: "NP East (E)",
+        prog2Title: "Program 2: เปิดจุดใหม่ ๔ ทิศ (4 Corners)",
+        prog2Subtitle: "ซิงค์ ST & BS อัตโนมัติ • เลือก Function 1 (Radius) หรือ Function 2 (Length × Width)",
+        autoSyncBadge: "ซิงค์ ST & BS อัตโนมัติ",
+        func1Tab: "Function 1: ศูนย์กลางถึงมุม (R)",
+        func2Tab: "Function 2: ยาว × กว้าง (L × W)",
+        radiusInputLabel: "ระยะจากศูนย์กลางถึงมุม Center to Corner Radius (m)",
+        lengthInputLabel: "ความยาว Length (m • ตามแนว ST→BS)",
+        widthInputLabel: "ความกว้าง Width (m • แนวขวาง)",
+        btnCalc4Corners: "คำนวณ ๔ มุม (Calculate 4 Corners)",
+        cornersResultTitle: "ค่าพิกัดทั้ง ๔ มุม (4 Corners Coordinates)",
+        btnCopy: "คัดลอก (Copy)",
+        cadTitle: "Advanced 2D CAD Sketch",
+        cadSubtitle: "แบบร่าง 2 มิติ • เลื่อน / ซูม / วัดระยะจริง",
+        cadPanBtn: "Pan (เลื่อน)",
+        cadMeasureBtn: "Measure (วัด)",
+        cadGridBtn: "เส้นกริด",
+        cadFitBtn: "พอดีจอ",
+        cadHintPan: "Pan: ลากเพื่อเลื่อนแบบ • Measure: แตะ 2 จุดเพื่อวัดระยะและมุมอะซิมัท",
+        cadHintMeas1: "Measure: แตะจุดที่ 1 บนพื้นที่ CAD",
+        cadHintMeas2: "แตะจุดที่ 2 เพื่อคำนวณระยะ",
+        msgSwapped: "สลับตำแหน่ง ST (N, E) ↔ BS (N, E) เรียบร้อยแล้ว!",
+        msgCalcDiAz: "คำนวณ ST→BS เรียบร้อยแล้ว",
+        msgOpenNp: "เปิดจุดใหม่ NP เรียบร้อยแล้ว",
+        msgCalc4: "คำนวณ 4 มุมเรียบร้อยแล้ว",
+        msgCopied: "คัดลอกค่าพิกัด 4 มุมเรียบร้อยแล้ว!"
+      },
+      en: {
+        appSubtitle: "Land Surveying Calculator • Program 1 & Program 2 + 2D CAD (Offline)",
+        tabProg1: "Program 1: ST–BS & New Point",
+        tabProg2: "Program 2: 4 Corners",
+        prog1Title: "Program 1: ST → BS (DI / AZ) & New Point",
+        prog1Subtitle: "Enter Station (ST) & Backsight (BS) to compute DI / AZ or open a New Point",
+        swapStBs: "Swap ST ↔ BS",
+        stationLabel: "Station (ST)",
+        backsightLabel: "Backsight (BS)",
+        stationAutoLabel: "Station (ST) • Auto-Synced",
+        backsightAutoLabel: "Backsight (BS) • Auto-Synced",
+        stNorthLabel: "ST North (N)",
+        stEastLabel: "ST East (E)",
+        bsNorthLabel: "BS North (N)",
+        bsEastLabel: "BS East (E)",
+        btnCalcDiAz: "Compute DI & AZ (ST → BS)",
+        distanceDiLabel: "Distance (DI)",
+        azDegLabel: "Azimuth (Deg)",
+        azDmsLabel: "Azimuth (DMS)",
+        azDegShortLabel: "AZ Deg",
+        azDmsShortLabel: "AZ DMS",
+        npSectionTitle: "Open New Point (from ST • Angle & Distance)",
+        dirCwLabel: "CW (Right)",
+        dirCcwLabel: "CCW (Left)",
+        horizAngleLabel: "Horizontal Angle (° from ST→BS)",
+        horizDistLabel: "Horizontal Distance (m)",
+        btnOpenNp: "Open New Point (NP)",
+        npNorthLabel: "NP North (N)",
+        npEastLabel: "NP East (E)",
+        prog2Title: "Program 2: 4 Corners Layout",
+        prog2Subtitle: "Auto-syncs ST & BS • Choose Function 1 (Radius) or Function 2 (Length × Width)",
+        autoSyncBadge: "Auto Sync ST & BS",
+        func1Tab: "Function 1: Center to Corner (R)",
+        func2Tab: "Function 2: Length × Width (L × W)",
+        radiusInputLabel: "Center to Corner Radius (m)",
+        lengthInputLabel: "Length (m • along ST→BS)",
+        widthInputLabel: "Width (m • perpendicular)",
+        btnCalc4Corners: "Calculate 4 Corners",
+        cornersResultTitle: "4 Corners Coordinates",
+        btnCopy: "Copy",
+        cadTitle: "Advanced 2D CAD Sketch",
+        cadSubtitle: "2D CAD View • Pan / Zoom / True Distance Measure",
+        cadPanBtn: "Pan",
+        cadMeasureBtn: "Measure",
+        cadGridBtn: "Grid",
+        cadFitBtn: "Fit",
+        cadHintPan: "Pan: Drag canvas • Measure: Tap two points for distance & azimuth",
+        cadHintMeas1: "Measure: Tap first point on CAD canvas",
+        cadHintMeas2: "Tap second point for distance",
+        msgSwapped: "Swapped ST (N, E) ↔ BS (N, E)!",
+        msgCalcDiAz: "Computed ST→BS",
+        msgOpenNp: "Opened New Point NP",
+        msgCalc4: "Computed 4 Corners",
+        msgCopied: "Copied 4 Corners coordinates!"
+      }
+    };
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    const state = {
+      lang: "mnw",
+      activeProgram: "prog1",
+      prog2Mode: "rect",
+      p1: { stN: 0, stE: 0, bsN: 0, bsE: 0, di: 0, azDeg: 0, angleDeg: 0, angleDir: "CW", dist: 0, npN: null, npE: null },
+      p2: { stN: 0, stE: 0, bsN: 0, bsE: 0, di: 0, azDeg: 0, radius: 0, length: 0, width: 0, corners: [] },
+      cad: {
+        tool: "pan",
+        centerE: 0,
+        centerN: 0,
+        scale: 12.0,
+        isDragging: false,
+        lastX: 0,
+        lastY: 0,
+        measurePoints: [],
+        layers: { grid: true, coords: true }
+      }
+    };
+
+    const canvas = document.getElementById("cadCanvas");
+    const ctx = canvas.getContext("2d");
+    const cadContainer = document.getElementById("cadContainer");
+    const cadScaleBadge = document.getElementById("cadScaleBadge");
+    const cadMeasureReadout = document.getElementById("cadMeasureReadout");
+    const statusBanner = document.getElementById("statusBanner");
+    const statusBannerText = document.getElementById("statusBannerText");
+
+    function showStatus(message, tone = "info") {
+      if (!statusBanner || !statusBannerText) return;
+      statusBannerText.textContent = message;
+      statusBanner.className = tone === "warn" ? "status-banner status-warn" : "status-banner status-info";
+    }
+
+    function hideStatusBanner() {
+      if (statusBanner) statusBanner.classList.add("hidden");
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      ["mnw", "th", "en"].forEach((code) => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (btn) btn.className = code === lang ? "pill-btn active-sky" : "pill-btn";
+      });
+      if (cadMeasureReadout && state.cad.measurePoints.length === 0) {
+        cadMeasureReadout.textContent = state.cad.tool === "measure" ? t("cadHintMeas1") : t("cadHintPan");
+      }
+    }
+
+    function switchProgram(prog) {
+      state.activeProgram = prog;
+      const p1Panel = document.getElementById("panel-prog1");
+      const p2Panel = document.getElementById("panel-prog2");
+      const tab1 = document.getElementById("tab-prog1");
+      const tab2 = document.getElementById("tab-prog2");
+
+      if (prog === "prog1") {
+        p1Panel.classList.remove("hidden");
+        p2Panel.classList.add("hidden");
+        tab1.className = "tab-btn active-sky";
+        tab2.className = "tab-btn";
+        syncStBsFromP1ToP2(false);
+        calculateP1DiAz(false);
+        calculateP1NewPoint(false);
+      } else {
+        p1Panel.classList.add("hidden");
+        p2Panel.classList.remove("hidden");
+        tab2.className = "tab-btn active-cyan";
+        tab1.className = "tab-btn";
+        syncStBsFromP1ToP2(false);
+        calculateProg2Corners(false);
+      }
+
+      resizeCanvasToContainer();
+      fitCadToView();
+    }
+
+    function normalizeDeg(deg) {
+      return ((Number(deg) % 360) + 360) % 360;
+    }
+
+    function degToDms(deg) {
+      const norm = normalizeDeg(deg);
+      const d = Math.floor(norm + 1e-9);
+      const remMin = (norm - d) * 60;
+      const m = Math.floor(remMin + 1e-9);
+      const s = Math.max(0, (remMin - m) * 60);
+      return `${d}°${String(m).padStart(2, "0")}'${s.toFixed(1).padStart(4, "0")}"`;
+    }
+
+    function readNum(id, fallback = 0) {
+      const el = document.getElementById(id);
+      if (!el) return fallback;
+      const val = parseFloat(el.value);
+      return Number.isFinite(val) ? val : fallback;
+    }
+
+    function syncRawField(sourceId, targetId) {
+      const src = document.getElementById(sourceId);
+      const dst = document.getElementById(targetId);
+      if (src && dst && document.activeElement !== dst) dst.value = src.value;
+    }
+
+    function syncStBsFromP1ToP2(recalcP2 = true) {
+      state.p2.stN = state.p1.stN;
+      state.p2.stE = state.p1.stE;
+      state.p2.bsN = state.p1.bsN;
+      state.p2.bsE = state.p1.bsE;
+
+      syncRawField("p1_st_n", "p2_st_n");
+      syncRawField("p1_st_e", "p2_st_e");
+      syncRawField("p1_bs_n", "p2_bs_n");
+      syncRawField("p1_bs_e", "p2_bs_e");
+
+      const dN = state.p2.bsN - state.p2.stN;
+      const dE = state.p2.bsE - state.p2.stE;
+      state.p2.di = Math.hypot(dE, dN);
+      state.p2.azDeg = state.p2.di > 1e-9 ? normalizeDeg((Math.atan2(dE, dN) * 180) / Math.PI) : 0;
+
+      document.getElementById("p2_auto_di").textContent = `${state.p2.di.toFixed(3)} m`;
+      document.getElementById("p2_auto_az").textContent = `${state.p2.azDeg.toFixed(4)}°`;
+      document.getElementById("p2_auto_dms").textContent = degToDms(state.p2.azDeg);
+
+      if (recalcP2) calculateProg2Corners(false);
+    }
+
+    function onP1StationInput() {
+      state.p1.stN = readNum("p1_st_n", 0);
+      state.p1.stE = readNum("p1_st_e", 0);
+      state.p1.bsN = readNum("p1_bs_n", 0);
+      state.p1.bsE = readNum("p1_bs_e", 0);
+      calculateP1DiAz(false);
+      calculateP1NewPoint(false);
+      syncStBsFromP1ToP2(true);
+      drawCad();
+    }
+
+    function swapStAndBs() {
+      const stNEl = document.getElementById("p1_st_n");
+      const stEEl = document.getElementById("p1_st_e");
+      const bsNEl = document.getElementById("p1_bs_n");
+      const bsEEl = document.getElementById("p1_bs_e");
+      if (!stNEl || !stEEl || !bsNEl || !bsEEl) return;
+
+      const tmpN = stNEl.value;
+      const tmpE = stEEl.value;
+      stNEl.value = bsNEl.value;
+      stEEl.value = bsEEl.value;
+      bsNEl.value = tmpN;
+      bsEEl.value = tmpE;
+
+      onP1StationInput();
+      showStatus(t("msgSwapped"), "info");
+    }
+
+    function onP1ParamInput() {
+      state.p1.angleDeg = readNum("p1_angle", 0);
+      state.p1.dist = Math.max(0, readNum("p1_dist", 0));
+      calculateP1NewPoint(false);
+      drawCad();
+    }
+
+    function setP1AngleDir(dir) {
+      state.p1.angleDir = dir === "CCW" ? "CCW" : "CW";
+      const cwBtn = document.getElementById("btnP1DirCW");
+      const ccwBtn = document.getElementById("btnP1DirCCW");
+      cwBtn.className = state.p1.angleDir === "CW" ? "pill-btn active-amber" : "pill-btn";
+      ccwBtn.className = state.p1.angleDir === "CCW" ? "pill-btn active-amber" : "pill-btn";
+      calculateP1NewPoint(false);
+      drawCad();
+    }
+
+    function calculateP1DiAz(notify = true) {
+      state.p1.stN = readNum("p1_st_n", 0);
+      state.p1.stE = readNum("p1_st_e", 0);
+      state.p1.bsN = readNum("p1_bs_n", 0);
+      state.p1.bsE = readNum("p1_bs_e", 0);
+
+      const dN = state.p1.bsN - state.p1.stN;
+      const dE = state.p1.bsE - state.p1.stE;
+      const di = Math.hypot(dE, dN);
+      const az = di > 1e-9 ? normalizeDeg((Math.atan2(dE, dN) * 180) / Math.PI) : 0;
+
+      state.p1.di = di;
+      state.p1.azDeg = az;
+
+      document.getElementById("p1_out_di").textContent = `${di.toFixed(3)} m`;
+      document.getElementById("p1_out_az").textContent = `${az.toFixed(4)}°`;
+      document.getElementById("p1_out_dms").textContent = degToDms(az);
+
+      syncStBsFromP1ToP2(true);
+      drawCad();
+      if (notify) {
+        showStatus(`${t("msgCalcDiAz")} • DI: ${di.toFixed(3)} m | AZ: ${az.toFixed(4)}° (${degToDms(az)})`, "info");
+      }
+    }
+
+    function calculateP1NewPoint(notify = true) {
+      state.p1.stN = readNum("p1_st_n", 0);
+      state.p1.stE = readNum("p1_st_e", 0);
+      state.p1.bsN = readNum("p1_bs_n", 0);
+      state.p1.bsE = readNum("p1_bs_e", 0);
+      state.p1.angleDeg = readNum("p1_angle", 0);
+      state.p1.dist = Math.max(0, readNum("p1_dist", 0));
+
+      const hasDistInput = document.getElementById("p1_dist")?.value !== "";
+      const dN = state.p1.bsN - state.p1.stN;
+      const dE = state.p1.bsE - state.p1.stE;
+      const baseAz = Math.hypot(dE, dN) > 1e-9 ? normalizeDeg((Math.atan2(dE, dN) * 180) / Math.PI) : 0;
+      const npAz =
+        state.p1.angleDir === "CCW"
+          ? normalizeDeg(baseAz - state.p1.angleDeg)
+          : normalizeDeg(baseAz + state.p1.angleDeg);
+
+      const rad = (npAz * Math.PI) / 180;
+      const npN = state.p1.stN + state.p1.dist * Math.cos(rad);
+      const npE = state.p1.stE + state.p1.dist * Math.sin(rad);
+
+      state.p1.npN = hasDistInput || notify ? npN : null;
+      state.p1.npE = hasDistInput || notify ? npE : null;
+
+      document.getElementById("p1_out_n").textContent = state.p1.npN !== null ? npN.toFixed(3) : "—";
+      document.getElementById("p1_out_e").textContent = state.p1.npE !== null ? npE.toFixed(3) : "—";
+
+      drawCad();
+      if (notify) {
+        showStatus(`${t("msgOpenNp")} • N: ${npN.toFixed(3)}, E: ${npE.toFixed(3)} (AZ ${npAz.toFixed(2)}°)`, "info");
+      }
+    }
+
+    function onP2StationInput() {
+      state.p2.stN = readNum("p2_st_n", 0);
+      state.p2.stE = readNum("p2_st_e", 0);
+      state.p2.bsN = readNum("p2_bs_n", 0);
+      state.p2.bsE = readNum("p2_bs_e", 0);
+
+      state.p1.stN = state.p2.stN;
+      state.p1.stE = state.p2.stE;
+      state.p1.bsN = state.p2.bsN;
+      state.p1.bsE = state.p2.bsE;
+
+      syncRawField("p2_st_n", "p1_st_n");
+      syncRawField("p2_st_e", "p1_st_e");
+      syncRawField("p2_bs_n", "p1_bs_n");
+      syncRawField("p2_bs_e", "p1_bs_e");
+
+      calculateP1DiAz(false);
+      calculateP1NewPoint(false);
+      syncStBsFromP1ToP2(false);
+      calculateProg2Corners(false);
+    }
+
+    function setProg2Mode(mode) {
+      state.prog2Mode = mode === "radius" ? "radius" : "rect";
+      const btnRad = document.getElementById("btnProg2ModeRadius");
+      const btnRect = document.getElementById("btnProg2ModeRect");
+      const panelRad = document.getElementById("p2_panel_radius");
+      const panelRect = document.getElementById("p2_panel_rect");
+
+      if (state.prog2Mode === "radius") {
+        btnRad.className = "tab-btn active-cyan";
+        btnRect.className = "tab-btn";
+        panelRad.classList.remove("hidden");
+        panelRect.classList.add("hidden");
+      } else {
+        btnRect.className = "tab-btn active-cyan";
+        btnRad.className = "tab-btn";
+        panelRect.classList.remove("hidden");
+        panelRad.classList.add("hidden");
+      }
+      calculateProg2Corners(false);
+    }
+
+    function calculateProg2Corners(notify = false) {
+      syncStBsFromP1ToP2(false);
+
+      const stN = state.p2.stN;
+      const stE = state.p2.stE;
+      let dN = state.p2.bsN - stN;
+      let dE = state.p2.bsE - stE;
+      let di = Math.hypot(dE, dN);
+
+      if (di <= 1e-9) {
+        dN = 1;
+        dE = 0;
+        di = 1;
+      }
+
+      const fN = dN / di;
+      const fE = dE / di;
+      const rN = -fE;
+      const rE = fN;
+
+      let halfF = 0;
+      let halfR = 0;
+
+      if (state.prog2Mode === "radius") {
+        const r = Math.max(0, readNum("p2_radius", 0));
+        state.p2.radius = r;
+        halfF = r * Math.SQRT1_2;
+        halfR = r * Math.SQRT1_2;
+      } else {
+        const len = Math.max(0, readNum("p2_length", 0));
+        const wid = Math.max(0, readNum("p2_width", 0));
+        state.p2.length = len;
+        state.p2.width = wid;
+        halfF = len / 2;
+        halfR = wid / 2;
+      }
+
+      const defs = [
+        { code: "P1", label: "FR", sF: 1, sR: 1 },
+        { code: "P2", label: "BR", sF: -1, sR: 1 },
+        { code: "P3", label: "BL", sF: -1, sR: -1 },
+        { code: "P4", label: "FL", sF: 1, sR: -1 }
+      ];
+
+      const corners = defs.map((d) => ({
+        code: d.code,
+        label: d.label,
+        n: stN + d.sF * halfF * fN + d.sR * halfR * rN,
+        e: stE + d.sF * halfF * fE + d.sR * halfR * rE
+      }));
+
+      state.p2.corners = corners;
+      const listEl = document.getElementById("p2_corners_list");
+      if (listEl) {
+        listEl.innerHTML = corners
+          .map(
+            (c) => `
+            <div class="corner-item">
+              <div><strong style="color:#67e8f9;">${c.code}</strong> <span style="color:#94a3b8;">(${c.label})</span></div>
+              <div style="text-align:right;">
+                <div>N: <strong style="color:#6ee7b7;">${c.n.toFixed(3)}</strong></div>
+                <div>E: <strong style="color:#7dd3fc;">${c.e.toFixed(3)}</strong></div>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      drawCad();
+      if (notify) {
+        const modeLabel =
+          state.prog2Mode === "radius"
+            ? `Function 1 (R = ${state.p2.radius}m)`
+            : `Function 2 (${state.p2.length}m × ${state.p2.width}m)`;
+        showStatus(`${t("msgCalc4")} (${modeLabel})`, "info");
+      }
+    }
+
+    function copyProg2Corners() {
+      if (!state.p2.corners || !state.p2.corners.length) calculateProg2Corners(false);
+      const lines = [
+        `ST: N=${state.p2.stN.toFixed(3)}, E=${state.p2.stE.toFixed(3)}`,
+        `BS: N=${state.p2.bsN.toFixed(3)}, E=${state.p2.bsE.toFixed(3)}`,
+        ...state.p2.corners.map((c) => `${c.code} (${c.label}): N=${c.n.toFixed(3)}, E=${c.e.toFixed(3)}`)
+      ];
+      const ta = document.createElement("textarea");
+      ta.value = lines.join("\n");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showStatus(t("msgCopied"), "info");
+    }
+
+    function screenToWorld(px, py) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        e: state.cad.centerE + (px - rect.width / 2) / state.cad.scale,
+        n: state.cad.centerN - (py - rect.height / 2) / state.cad.scale
+      };
+    }
+
+    function worldToScreen(e, n) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: rect.width / 2 + (e - state.cad.centerE) * state.cad.scale,
+        y: rect.height / 2 - (n - state.cad.centerN) * state.cad.scale
+      };
+    }
+
+    function setCadTool(tool) {
+      state.cad.tool = tool === "measure" ? "measure" : "pan";
+      state.cad.measurePoints = [];
+      const panBtn = document.getElementById("btnCadPan");
+      const measBtn = document.getElementById("btnCadMeasure");
+      if (state.cad.tool === "measure") {
+        measBtn.className = "pill-btn active-amber";
+        panBtn.className = "pill-btn";
+        cadMeasureReadout.textContent = t("cadHintMeas1");
+      } else {
+        panBtn.className = "pill-btn active-emerald";
+        measBtn.className = "pill-btn";
+        cadMeasureReadout.textContent = t("cadHintPan");
+      }
+      drawCad();
+    }
+
+    function toggleCadLayer(layer) {
+      if (layer === "grid") state.cad.layers.grid = !state.cad.layers.grid;
+      if (layer === "coords") state.cad.layers.coords = !state.cad.layers.coords;
+      drawCad();
+    }
+
+    function zoomCadBy(factor, pivotPx = null, pivotPy = null) {
+      const rect = canvas.getBoundingClientRect();
+      const px = pivotPx !== null ? pivotPx : rect.width / 2;
+      const py = pivotPy !== null ? pivotPy : rect.height / 2;
+      const before = screenToWorld(px, py);
+      state.cad.scale = Math.max(0.5, Math.min(500, state.cad.scale * factor));
+      const after = screenToWorld(px, py);
+      state.cad.centerE += before.e - after.e;
+      state.cad.centerN += before.n - after.n;
+      drawCad();
+    }
+
+    function fitCadToView() {
+      const pts = [
+        { e: state.p1.stE, n: state.p1.stN },
+        { e: state.p1.bsE, n: state.p1.bsN }
+      ];
+      if (state.activeProgram === "prog1" && Number.isFinite(state.p1.npE) && Number.isFinite(state.p1.npN)) {
+        pts.push({ e: state.p1.npE, n: state.p1.npN });
+      }
+      if (state.activeProgram === "prog2" && Array.isArray(state.p2.corners)) {
+        state.p2.corners.forEach((c) => pts.push({ e: c.e, n: c.n }));
+      }
+
+      let minE = Infinity, maxE = -Infinity, minN = Infinity, maxN = -Infinity;
+      pts.forEach((p) => {
+        if (p.e < minE) minE = p.e;
+        if (p.e > maxE) maxE = p.e;
+        if (p.n < minN) minN = p.n;
+        if (p.n > maxN) maxN = p.n;
+      });
+
+      state.cad.centerE = (minE + maxE) / 2;
+      state.cad.centerN = (minN + maxN) / 2;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = (rect.width * 0.65) / Math.max(maxE - minE, 4);
+      const scaleY = (rect.height * 0.65) / Math.max(maxN - minN, 4);
+      state.cad.scale = Math.max(2, Math.min(80, Math.min(scaleX, scaleY)));
+      drawCad();
+    }
+
+    function resizeCanvasToContainer() {
+      if (!cadContainer || !canvas) return;
+      const rect = cadContainer.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCad();
+    }
+
+    function drawCad() {
+      if (!ctx || !canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (w <= 0 || h <= 0) return;
+
+      cadScaleBadge.textContent = `${state.cad.scale.toFixed(1)} px/m`;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#020617";
+      ctx.fillRect(0, 0, w, h);
+
+      if (state.cad.layers.grid) drawGrid(w, h);
+      drawGeometry();
+      drawMeasureOverlay();
+      drawNorthArrow(w);
+    }
+
+    function drawGrid(w, h) {
+      const rawStep = 64 / Math.max(state.cad.scale, 0.01);
+      const pow10 = Math.pow(10, Math.floor(Math.log10(rawStep)));
+      const norm = rawStep / pow10;
+      const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * pow10;
+
+      const topLeft = screenToWorld(0, 0);
+      const botRight = screenToWorld(w, h);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(51, 65, 85, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.font = "10px system-ui, sans-serif";
+      ctx.fillStyle = "#64748b";
+
+      for (let e = Math.floor(topLeft.e / step) * step; e <= Math.ceil(botRight.e / step) * step; e += step) {
+        const pt = worldToScreen(e, 0);
+        ctx.beginPath();
+        ctx.moveTo(pt.x, 0);
+        ctx.lineTo(pt.x, h);
+        ctx.stroke();
+        if (state.cad.layers.coords) ctx.fillText(`E:${Number(e.toFixed(2))}`, pt.x + 3, h - 6);
+      }
+
+      for (let n = Math.floor(botRight.n / step) * step; n <= Math.ceil(topLeft.n / step) * step; n += step) {
+        const pt = worldToScreen(0, n);
+        ctx.beginPath();
+        ctx.moveTo(0, pt.y);
+        ctx.lineTo(w, pt.y);
+        ctx.stroke();
+        if (state.cad.layers.coords) ctx.fillText(`N:${Number(n.toFixed(2))}`, 6, pt.y - 4);
+      }
+      ctx.restore();
+    }
+
+    function drawGeometry() {
+      const stPt = worldToScreen(state.p1.stE, state.p1.stN);
+      const bsPt = worldToScreen(state.p1.bsE, state.p1.bsN);
+
+      if (state.activeProgram === "prog1") {
+        ctx.save();
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(stPt.x, stPt.y);
+        ctx.lineTo(bsPt.x, bsPt.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        if (Number.isFinite(state.p1.npN) && Number.isFinite(state.p1.npE)) {
+          const npPt = worldToScreen(state.p1.npE, state.p1.npN);
+          ctx.save();
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(stPt.x, stPt.y);
+          ctx.lineTo(npPt.x, npPt.y);
+          ctx.stroke();
+
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath();
+          ctx.arc(npPt.x, npPt.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (state.cad.layers.coords) {
+            ctx.font = "bold 11px system-ui, sans-serif";
+            ctx.fillStyle = "#fde68a";
+            ctx.fillText(`NP (${state.p1.npN.toFixed(2)}, ${state.p1.npE.toFixed(2)})`, npPt.x + 9, npPt.y - 6);
+          }
+          ctx.restore();
+        }
+      } else {
+        ctx.save();
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(stPt.x, stPt.y);
+        ctx.lineTo(bsPt.x, bsPt.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        const corners = state.p2.corners || [];
+        if (corners.length === 4) {
+          const pts = corners.map((c) => worldToScreen(c.e, c.n));
+          ctx.save();
+          ctx.fillStyle = "rgba(34, 211, 238, 0.14)";
+          ctx.strokeStyle = "#22d3ee";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          corners.forEach((c, idx) => {
+            const p = pts[idx];
+            ctx.fillStyle = "#22d3ee";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+            ctx.fill();
+            if (state.cad.layers.coords) {
+              ctx.font = "bold 11px system-ui, sans-serif";
+              ctx.fillStyle = "#cffafe";
+              ctx.fillText(`${c.code} (${c.n.toFixed(2)}, ${c.e.toFixed(2)})`, p.x + 8, p.y - 6);
+            }
+          });
+          ctx.restore();
+        }
+      }
+
+      ctx.save();
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.arc(bsPt.x, bsPt.y, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      if (state.cad.layers.coords) {
+        ctx.font = "bold 11px system-ui, sans-serif";
+        ctx.fillStyle = "#fef08a";
+        ctx.fillText(`BS (${state.p1.bsN.toFixed(2)}, ${state.p1.bsE.toFixed(2)})`, bsPt.x + 9, bsPt.y - 6);
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = "#34d399";
+      ctx.strokeStyle = "#020617";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(stPt.x, stPt.y - 8);
+      ctx.lineTo(stPt.x + 7, stPt.y + 6);
+      ctx.lineTo(stPt.x - 7, stPt.y + 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      if (state.cad.layers.coords) {
+        ctx.font = "bold 11px system-ui, sans-serif";
+        ctx.fillStyle = "#6ee7b7";
+        ctx.fillText(`ST (${state.p1.stN.toFixed(2)}, ${state.p1.stE.toFixed(2)})`, stPt.x + 10, stPt.y + 14);
+      }
+      ctx.restore();
+    }
+
+    function drawMeasureOverlay() {
+      const mPts = state.cad.measurePoints || [];
+      if (!mPts.length) return;
+      ctx.save();
+      mPts.forEach((wp, i) => {
+        const sp = worldToScreen(wp.e, wp.n);
+        ctx.fillStyle = i === 0 ? "#fb7185" : "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (mPts.length === 2) {
+        const p1 = worldToScreen(mPts[0].e, mPts[0].n);
+        const p2 = worldToScreen(mPts[1].e, mPts[1].n);
+        ctx.strokeStyle = "#fb7185";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+
+    function drawNorthArrow(w) {
+      const boxW = 44, boxH = 62, x = w - boxW - 12, y = 12;
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.strokeStyle = "rgba(51, 65, 85, 0.9)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(x, y, boxW, boxH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#fb7185";
+      ctx.font = "bold 13px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("N", x + boxW / 2, y + 18);
+
+      ctx.beginPath();
+      ctx.moveTo(x + boxW / 2, y + 24);
+      ctx.lineTo(x + boxW / 2 + 8, y + 38);
+      ctx.lineTo(x + boxW / 2 + 3, y + 38);
+      ctx.lineTo(x + boxW / 2 + 3, y + 52);
+      ctx.lineTo(x + boxW / 2 - 3, y + 52);
+      ctx.lineTo(x + boxW / 2 - 3, y + 38);
+      ctx.lineTo(x + boxW / 2 - 8, y + 38);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let pinchStartDist = 0;
+    let pinchStartScale = 12;
+
+    function handlePointerDown(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+
+      if (state.cad.tool === "measure") {
+        const wp = screenToWorld(px, py);
+        state.cad.measurePoints = state.cad.measurePoints.length >= 2 ? [wp] : [...state.cad.measurePoints, wp];
+        if (state.cad.measurePoints.length === 1) {
+          cadMeasureReadout.textContent = `P1: N=${wp.n.toFixed(3)}, E=${wp.e.toFixed(3)} • ${t("cadHintMeas2")}`;
+        } else {
+          const [a, b] = state.cad.measurePoints;
+          const dist = Math.hypot(b.e - a.e, b.n - a.n);
+          const az = dist > 1e-9 ? normalizeDeg((Math.atan2(b.e - a.e, b.n - a.n) * 180) / Math.PI) : 0;
+          cadMeasureReadout.textContent = `Distance: ${dist.toFixed(3)} m | Azimuth: ${az.toFixed(4)}° (${degToDms(az)})`;
+        }
+        drawCad();
+        return;
+      }
+
+      state.cad.isDragging = true;
+      state.cad.lastX = clientX;
+      state.cad.lastY = clientY;
+    }
+
+    function handlePointerMove(clientX, clientY) {
+      if (!state.cad.isDragging || state.cad.tool !== "pan") return;
+      state.cad.centerE -= (clientX - state.cad.lastX) / state.cad.scale;
+      state.cad.centerN += (clientY - state.cad.lastY) / state.cad.scale;
+      state.cad.lastX = clientX;
+      state.cad.lastY = clientY;
+      drawCad();
+    }
+
+    function handlePointerUp() {
+      state.cad.isDragging = false;
+    }
+
+    canvas.addEventListener("mousedown", (e) => handlePointerDown(e.clientX, e.clientY));
+    window.addEventListener("mousemove", (e) => handlePointerMove(e.clientX, e.clientY));
+    window.addEventListener("mouseup", handlePointerUp);
+
+    canvas.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 1) {
+          e.preventDefault();
+          handlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
+        } else if (e.touches.length === 2) {
+          e.preventDefault();
+          state.cad.isDragging = false;
+          pinchStartDist = Math.hypot(
+            e.touches[1].clientX - e.touches[0].clientX,
+            e.touches[1].clientY - e.touches[0].clientY
+          );
+          pinchStartScale = state.cad.scale;
+        }
+      },
+      { passive: false }
+    );
+
+    canvas.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length === 1 && state.cad.isDragging) {
+          e.preventDefault();
+          handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+        } else if (e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          const rect = canvas.getBoundingClientRect();
+          const curDist = Math.hypot(
+            e.touches[1].clientX - e.touches[0].clientX,
+            e.touches[1].clientY - e.touches[0].clientY
+          );
+          const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+          const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+          const targetScale = Math.max(0.5, Math.min(500, pinchStartScale * (curDist / pinchStartDist)));
+          zoomCadBy(targetScale / state.cad.scale, midX, midY);
+        }
+      },
+      { passive: false }
+    );
+
+    canvas.addEventListener("touchend", (e) => {
+      if (e.touches.length < 2) pinchStartDist = 0;
+      handlePointerUp();
+    });
+
+    canvas.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        zoomCadBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - rect.left, e.clientY - rect.top);
+      },
+      { passive: false }
+    );
+
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+    window.addEventListener("resize", resizeCanvasToContainer);
+
+    window.addEventListener("load", () => {
+      setLanguage("mnw");
+      setProg2Mode("rect");
+      calculateP1DiAz(false);
+      calculateP1NewPoint(false);
+      calculateProg2Corners(false);
+      resizeCanvasToContainer();
+      fitCadToView();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
